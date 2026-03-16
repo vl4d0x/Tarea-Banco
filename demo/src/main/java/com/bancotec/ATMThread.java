@@ -20,7 +20,17 @@ public class ATMThread extends Thread {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            log = account.withdraw(random.nextInt(100, 300));
+            // intentamos acceder al recurso con un semaforo
+            try {
+                account.semaphore.acquire();
+
+                log = account.withdraw(random.nextInt(100, 300));
+
+                account.semaphore.release();
+            } catch (InterruptedException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
         }
     }
 

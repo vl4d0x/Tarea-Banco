@@ -1,8 +1,16 @@
 package com.bancotec;
 
+import java.util.concurrent.Semaphore;
+
 public class BankAccount {
 
     private int balance = 1000;
+
+    public Semaphore semaphore;
+
+    public BankAccount(){
+        this.semaphore = new Semaphore(1);
+    }
 
     public int getBalance() {
         return balance;
