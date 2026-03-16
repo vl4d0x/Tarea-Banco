@@ -12,18 +12,22 @@ public class BankAccount {
         this.balance = balance;
     }
 
-    public void withdraw(int amount) {
+    public String withdraw(int amount) {
+        String log = "";
+
         String nombreHilo = "[" + Thread.currentThread().getName() + "] ";
 
         if (balance >= amount) {
 
-            System.out.println(nombreHilo + "esta retirando: " + amount);
+            log += nombreHilo + "esta retirando " + amount;
 
             balance = balance - amount;
 
-            System.out.println(nombreHilo + "Saldo restante: " + balance);
-        } else
-            System.out.println(nombreHilo + "Fondos insuficientes al intentar retirar " + amount);
+            log += nombreHilo + " Saldo restante:" + balance;
 
+        } else
+            log += nombreHilo + "Fondos insuficientes al intentar retirar " + amount;
+           
+        return log;
     }
 }

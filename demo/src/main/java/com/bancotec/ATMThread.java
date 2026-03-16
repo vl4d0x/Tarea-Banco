@@ -5,6 +5,7 @@ import java.util.Random;
 public class ATMThread extends Thread {
 
     private BankAccount account;
+    private String log;
 
     public ATMThread(BankAccount account, String name) {
         super(name);
@@ -19,7 +20,12 @@ public class ATMThread extends Thread {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            account.withdraw(random.nextInt(100, 300));
+            log = account.withdraw(random.nextInt(100, 300));
         }
     }
+
+    public String getLog(){
+        return log;
+    }
+
 }
